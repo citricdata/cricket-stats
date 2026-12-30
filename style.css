@@ -32,3 +32,39 @@ html, body {
 h2 {
     text-align: center;
 }
+
+
+
+/* INPUT STUFF */
+/* make the two buttons side by side and group them */
+/* inspired by https://medium.com/@mhai/rounded-button-groups-made-easy-67628f5708 */
+.input-options{
+    display: inline-flex;
+    justify-content: center;
+    width: 100%;
+
+}
+.input-options button {
+    border: 2px solid black;
+    cursor: pointer;
+    width: 60px;
+    /* default unselected color */
+    background-color: #ffffff;
+}
+.input-options button:hover {
+    background-color: #b0eeb0;
+}
+.input-options button.selected {
+    background-color: lightgreen; /* still the same color */
+}
+/* round only the outer left corners */
+#batting-input-btn {
+    border-radius: 8px 0 0 8px;
+    text-align: right;
+}
+/* round the outer right corners */
+#bowling-input-btn{
+    border-radius: 0 8px 8px 0;
+    border-left: none;
+    text-align: left;
+}
