@@ -104,3 +104,37 @@ h2 {
     display: inline;
     font-size: 15px;
 }
+
+/* format selector stuff */
+.format-selector {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 20px;
+}
+.format-selector select {
+    font-size: 15px;
+    height: 25px;
+}
+
+/* add button */
+.add-input {
+    margin: 30px;
+    display: grid;
+    place-items: center;
+}
+#add-input-button {
+    font-size: 20px;
+    height: auto;
+    width: 100%;
+    background-color: white;
+    border: 1px solid black;
+    border-radius: 2px;
+}
+#add-input-button:hover {
+    background-color: #b0eeb0; /* same light green color */
+}
+#add-input-button:active {
+    background-color: lightgreen; /* simliar to the selected input type */
+}
