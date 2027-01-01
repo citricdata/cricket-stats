@@ -6,6 +6,9 @@ let bowlingInputDiv = document.querySelector(".bowling-scores-input-div");
 let formatDropdown = document.getElementById("format-selector");
 let inputFormat = formatDropdown.value; // defaults to test
 
+// clamp function (very helpful)
+const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
+
 // ensure it starts with batting selected
 battingInputBtn.classList.add("selected");
 showBatting(true);
@@ -30,3 +33,51 @@ function getFormat () {
     inputFormat = formatDropdown.value; // update this too
     return inputFormat;
 }
+
+// all the text inputs, setup clamps for all of them
+let battingRunsInput = document.getElementById("batting-runs-input");
+let battingBallsInput = document.getElementById("batting-balls-input");
+let bowlingOversInput = document.getElementById("bowling-overs-input");
+let bowlingRunsInput = document.getElementById("bowling-runs-input");
+let bowlingWicketsInput = document.getElementById("bowling-wickets-input");
+let bowlingMaidensInput = document.getElementById("bowling-maidens-input");
+
+// inputs to clamp
+battingRunsInput.addEventListener("change", () => {
+    battingRunsInput.value = clamp(Number(battingRunsInput.value), 0, Infinity);
+});
+battingBallsInput.addEventListener("change", () => {
+    battingBallsInput.value = clamp(Number(battingBallsInput.value), 0, Infinity);
+});
+
+bowlingOversInput.addEventListener("change", () => {
+    // there are max overs for odi and t20
+    getFormat();
+    let oversMax = 4;
+    if (inputFormat === "odi") oversMax = 10;
+    if (inputFormat === "test") oversMax = Infinity;  
+
+    bowlingOversInput.value = clamp(Number(bowlingOversInput.value), 1, oversMax);
+});
+bowlingRunsInput.addEventListener("change", () => {
+    // if maidens === overs then it's impossible
+    bowlingRunsInput.value = clamp(Number(bowlingRunsInput.value), 0, Infinity);
+    if (Number(bowlingMaidensInput.value) === Number(bowlingOversInput.value)) {
+        bowlingRunsInput.value = 0;
+    }
+});
+bowlingWicketsInput.addEventListener("change", () => {
+    bowlingWicketsInput.value = clamp(Number(bowlingWicketsInput.value), 0, Infinity);
+});
+bowlingMaidensInput.addEventListener("change", () => {
+    // impossible case 1: num maidens must be <= num overs
+    // case 2: if maidens === overs, then runs = 0
+    const overs = Number(bowlingOversInput.value);
+    const runs = Number(bowlingRunsInput.value);
+    // 1. clamp rawval 
+    let val = clamp(Number(bowlingMaidensInput.value), 0, overs);
+    if  (val === overs && runs > 0) {
+        // this means something is lying. so we set maidens to 1 - number of overs
+        val = overs - 1;
+    }
+});
