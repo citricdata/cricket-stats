@@ -50,6 +50,44 @@ battingBallsInput.addEventListener("change", () => {
     battingBallsInput.value = clamp(Number(battingBallsInput.value), 0, Infinity);
 });
 
+/* bowling stuff is more complex due to the extra stuff.
+ground rules: whole overs
+
+it would be far better to have one function that does everything everytime
+*/
+// whole numbers only. blank boxes stay blank
+function cleanWhole(input, min, max) {
+    if (input.value === "") return;
+    input.value = clamp(Math.floor(Number(input.value)), min, max);
+}
+
+function bowlingValidation() {
+    const format = getFormat(); // collect latest version of the format
+    // keep all the different maxOvers in each format
+    const maxOvers = {test: Infinity, odi: 10, t20: 4}[format];
+    const maxWickets = format === "test" ? 20 : 10; // test has double the innings, so it can be 20 wickets
+
+    // use the clean to whole number for each thing
+    cleanWhole(bowlingOversInput, 1, maxOvers);
+    cleanWhole(bowlingRunsInput, 0, Infinity);
+    cleanWhole(bowlingWicketsInput, 0, maxWickets);
+
+    // runs means at least one over isn't a maiden
+    let maxMaidens = maxOvers;
+    if (bowlingOversInput.value !== "" ){ 
+        const overs = Number(bowlingOversInput.value);
+        maxMaidens = Number(bowlingRunsInput.value) > 0 ? overs - 1 : overs; // if runs > 0 then maidens !== overs
+    }
+    cleanWhole(bowlingMaidensInput, 0, maxMaidens);
+}
+
+// include formatDropdown as what's allowed changes if the format changes
+[formatDropdown, bowlingOversInput, bowlingRunsInput, bowlingWicketsInput, bowlingMaidensInput]
+    .forEach(el => el.addEventListener("change", bowlingValidation)); // no parenthesis to handle it to the listener, not run now
+
+/* 
+// old code that we decided to change
+
 bowlingOversInput.addEventListener("change", () => {
     // there are max overs for odi and t20
     getFormat();
@@ -81,3 +119,4 @@ bowlingMaidensInput.addEventListener("change", () => {
         val = overs - 1;
     }
 });
+*/
