@@ -47,7 +47,11 @@ battingRunsInput.addEventListener("change", () => {
     battingRunsInput.value = clamp(Number(battingRunsInput.value), 0, Infinity);
 });
 battingBallsInput.addEventListener("change", () => {
-    battingBallsInput.value = clamp(Number(battingBallsInput.value), 0, Infinity);
+    const format = getFormat();
+    let maxBalls = Infinity;
+    if (format === "odi") maxBalls = 300;
+    if (format === "t20") maxBalls = 120;
+    battingBallsInput.value = clamp(Number(battingBallsInput.value), 0, maxBalls);
 });
 
 /* bowling stuff is more complex due to the extra stuff.
