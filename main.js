@@ -84,39 +84,3 @@ function bowlingValidation() {
 // include formatDropdown as what's allowed changes if the format changes
 [formatDropdown, bowlingOversInput, bowlingRunsInput, bowlingWicketsInput, bowlingMaidensInput]
     .forEach(el => el.addEventListener("change", bowlingValidation)); // no parenthesis to handle it to the listener, not run now
-
-/* 
-// old code that we decided to change
-
-bowlingOversInput.addEventListener("change", () => {
-    // there are max overs for odi and t20
-    getFormat();
-    let oversMax = 4;
-    if (inputFormat === "odi") oversMax = 10;
-    if (inputFormat === "test") oversMax = Infinity;  
-
-    bowlingOversInput.value = clamp(Number(bowlingOversInput.value), 1, oversMax);
-});
-bowlingRunsInput.addEventListener("change", () => {
-    // if maidens === overs then it's impossible
-    bowlingRunsInput.value = clamp(Number(bowlingRunsInput.value), 0, Infinity);
-    if (Number(bowlingMaidensInput.value) === Number(bowlingOversInput.value)) {
-        bowlingRunsInput.value = 0;
-    }
-});
-bowlingWicketsInput.addEventListener("change", () => {
-    bowlingWicketsInput.value = clamp(Number(bowlingWicketsInput.value), 0, Infinity);
-});
-bowlingMaidensInput.addEventListener("change", () => {
-    // impossible case 1: num maidens must be <= num overs
-    // case 2: if maidens === overs, then runs = 0
-    const overs = Number(bowlingOversInput.value);
-    const runs = Number(bowlingRunsInput.value);
-    // 1. clamp rawval 
-    let val = clamp(Number(bowlingMaidensInput.value), 0, overs);
-    if  (val === overs && runs > 0) {
-        // this means something is lying. so we set maidens to 1 - number of overs
-        val = overs - 1;
-    }
-});
-*/
