@@ -88,3 +88,52 @@ function bowlingValidation() {
 // include formatDropdown as what's allowed changes if the format changes
 [formatDropdown, bowlingOversInput, bowlingRunsInput, bowlingWicketsInput, bowlingMaidensInput]
     .forEach(el => el.addEventListener("change", bowlingValidation)); // no parenthesis to handle it to the listener, not run now
+
+
+/* INPUT BUTTON AND DATA SETUP */
+/* ALL OF THE DATASETS WE NEED */
+// use arrays for each of the 6
+const batR = []; // runs
+const batB = []; // balls
+const bowlO = []; // overs
+const bowlR = []; // runs conceded
+const bowlW = []; // wickets
+const bowlM = []; // maidens
+
+let addInputBtn = document.getElementById("add-input-button");
+addInputBtn.addEventListener('click', async () => {
+    const format = getFormat();
+    const batting = battingInputDiv.hidden !== true ? true : false;
+    if (batting) {
+        // make sure all boxes are filled
+        if (battingRunsInput.value === "" || battingBallsInput.value === "") {
+            addInputBtn.textContent = "Please fill all boxes.";
+            await new Promise((resolve) => setTimeout(resolve, 1000)); // 1 second delay
+            addInputBtn.textContent = "Add";
+            return; // end this
+        }
+
+
+        // now that we are confident in its working, we add values
+        batR.push(Number(battingRunsInput.value));
+        batB.push(Number(battingBallsInput.value));
+    } else {
+        // use a loop for these four
+        // can't use forEach cause async won't work
+        const list = [bowlingOversInput, bowlingRunsInput, bowlingWicketsInput, bowlingMaidensInput];
+        for (const item of list) {
+            if (item.value === "" ){ 
+                addInputBtn.textContent = "Please fill all boxes.";
+                await new Promise((resolve) => setTimeout(resolve, 1000));
+                addInputBtn.textContent = "Add";
+                return;
+            }
+        }
+
+        // confirmed. add values to list
+        bowlO.push(Number(bowlingOversInput.value));
+        bowlR.push(Number(bowlingRunsInput.value));
+        bowlW.push(Number(bowlingWicketsInput.value));
+        bowlM.push(Number(bowlingMaidensInput.value));
+    }
+});
